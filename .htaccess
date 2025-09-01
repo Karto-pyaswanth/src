@@ -1,0 +1,16 @@
+RewriteEngine On
+RewriteBase /
+
+# Force HTTPS first
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# SPA routing
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+
+# Static asset caching
+<FilesMatch "\.(js|css|png|jpg|jpeg|gif|svg|ico)$">
+  Header set Cache-Control "max-age=31536000, public"
+</FilesMatch>

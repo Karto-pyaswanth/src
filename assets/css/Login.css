@@ -1,0 +1,244 @@
+/* Basic Reset and Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Main Container */
+.login-page-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif; /* Recommended to set a base font */
+}
+
+/* --- LEFT PANEL --- */
+.login-left-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  padding-left: 2.5rem;
+  padding-top: 0.5rem;
+}
+
+.left-panel-header {
+  width: 100%;
+}
+
+.arise-logo {
+  height: 100px;
+}
+
+.left-panel-main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1; /* This makes the main area fill the available space */
+  overflow: hidden; /* Hide any overflow */
+}
+
+.footer-illustration {
+  width: 100%;
+  display: block;
+}
+
+.login-illustration {
+  max-width: 100%;
+  width: 600px; /* Adjust this value to control the image size */
+  height: 60vh;
+  object-fit: contain; /* Ensures the image scales correctly */
+}
+
+/* --- RIGHT PANEL --- */
+.login-right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column; /* MODIFIED: Stacks items vertically */
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background-color: #F7F7F7;
+}
+
+.login-form-wrapper {
+  width: 100%;
+  max-width: 500px;
+  background-color: #ffffff;
+  padding: 2.5rem 3rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); /* ADDED: subtle shadow for depth */
+}
+
+.main-heading {
+  width: 100%;
+  max-width: 500px; 
+  box-sizing: border-box; /* Ensure padding doesn't add to the width */
+  margin-bottom: 2rem;  
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  text-align: left;
+}
+
+.welcome-heading {
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: 2.5rem;
+}
+
+.welcome-heading span {
+  color: #F04F2A;
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+/* --- FORM ELEMENTS --- */
+.input-group {
+  margin-bottom: 1.75rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #010101;
+  margin-bottom: 0.5rem;
+}
+
+.input-container {
+  position: relative;
+}
+
+.input-container .input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+}
+
+.input-container input {
+  width: 82%;
+  padding: 14px 45px;
+  border: 1px solid #dfe1e5;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #565656;
+}
+
+.input-container input::placeholder {
+  color: #aaa;
+}
+
+.input-container input:focus {
+  outline: none;
+  border-color: #F04F2A;
+  box-shadow: 0 0 0 3px rgba(242, 100, 64, 0.15);
+}
+
+.toggle-password-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.forgot-password-container {
+  text-align: right;
+  margin-top: -1rem;
+  margin-bottom: 1.75rem;
+}
+
+.forgot-password-container a {
+  color: #006DB5;
+  text-decoration: underline;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.forgot-password-container a:hover {
+  text-decoration: underline;
+}
+
+.signin-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: #F04F2A;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signin-btn:hover {
+  background-color: #e05430;
+}
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 992px) {
+  .login-page-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .login-left-panel, .login-right-panel {
+    flex: none;
+    width: 100%;
+  }
+  
+  .login-left-panel {
+    padding: 2rem;
+    height: auto;
+  }
+  
+  .login-illustration {
+    max-width: 350px;
+    height: auto; /* Allow height to adjust */
+    margin: 2rem 0;
+  }
+
+  .login-right-panel {
+    align-items: center; /* Center content horizontally */
+  }
+
+  .main-heading {
+    text-align: center; /* Center heading on smaller screens */
+    padding: 0 1rem; /* Adjust padding for smaller screens */
+  }
+
+  .login-form-wrapper {
+    padding: 2rem;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .login-left-panel {
+    display: none; /* Hide the left panel completely */
+  }
+
+  .login-right-panel {
+    align-items: stretch; /* Stretch children to fill width */
+    padding: 4rem 1rem 1rem 1rem;
+  }
+
+  .main-heading {
+    max-width: none; /* Remove max-width constraint */
+    padding: 0;
+    text-align: center;
+    font-size: 1.5rem;
+  }
+  
+  .login-form-wrapper {
+    padding: 1.5rem;
+    max-width: none; /* Remove max-width constraint */
+  }
+
+  .welcome-heading {
+    font-size: 1.1rem;
+  }
+}
